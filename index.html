@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Cute Anniversary Scrapbook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Caveat', cursive;
+            background: url('https://public.youware.com/users-website-assets/prod/15e1d005-8e32-461f-b5d0-f53641ba400f/ge5314de1d9363f076adf5de3c796187adbcaffee8bde71a8b37323a951d3d01502a23f7fe57b9d4679040c4f587b57996c3b3b10a9c86163616649ea6b0e4405_1280.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            color: #5a3a3a;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: linear-gradient(90deg, #ffcad4, #f7bee0, #b8c0ff);
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .scrapbook-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #e75480;
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .scrapbook-title::after {
+            content: '❤';
+            font-size: 0.5em;
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .scrapbook-subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #9b6a8f;
+            font-style: italic;
+            font-size: 1.4em;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .page {
+            margin-bottom: 50px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed #ffcad4;
+        }
+
+        .page-title {
+            color: #e75480;
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffcad4, #f7bee0, #b8c0ff);
+            border-radius: 3px;
+        }
+
+        .polaroid-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .polaroid {
+            background: white;
+            width: 250px;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            transform: rotate(var(--rotation));
+            transition: all 0.3s ease;
+            position: relative;
+            --rotation: 0deg;
+            border: 1px solid #f0f0f0;
+        }
+
+        .polaroid::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid #ffcad4;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .polaroid:nth-child(odd) {
+            --rotation: -3deg;
+        }
+
+        .polaroid:nth-child(even) {
+            --rotation: 3deg;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .polaroid-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #f9f3f4;
+            margin-bottom: 5px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .polaroid-caption {
+            font-family: 'Caveat', cursive;
+            text-align: center;
+            font-size: 1.2em;
+            width: 100%;
+            min-height: 30px;
+            color: #5a3a3a;
+            outline: none;
+            font-weight: bold;
+        }
+
+        .memory-text {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-top: 20px;
+            color: #5a3a3a;
+            outline: none;
+            min-height: 100px;
+            width: 100%;
+            border: none;
+            padding: 15px;
+            font-family: 'Caveat', cursive;
+            resize: none;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            border: 1px dashed #ffcad4;
+        }
+
+        .date {
+            font-size: 1em;
+            color: #e75480;
+            font-style: italic;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .date::before, .date::after {
+            content: '❀';
+            padding: 0 10px;
+            color: #ffcad4;
+        }
+
+        .sticker {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            cursor: move;
+            user-select: none;
+            z-index: 5;
+        }
+
+        .upload-btn {
+            display: block;
+            background-color: #ffcad4;
+            color: #5a3a3a;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px auto;
+            text-align: center;
+            transition: background-color 0.3s;
+            font-family: 'Caveat', cursive;
+            font-weight: bold;
+            font-size: 1em;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-btn:hover {
+            background-color: #f7bee0;
+        }
+
+        .letter-page {
+            background: linear-gradient(135deg, #ffcad4 0%, #f7bee0 50%, #b8c0ff 100%);
+            color: #5a3a3a;
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: none;
+        }
+
+        .letter-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hearts" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10,6 C10,3 7,0 4,3 C1,0 -2,3 -2,6 C-2,9 10,20 10,20 C10,20 22,9 22,6 C22,3 19,0 16,3 C13,0 10,3 10,6 Z" fill="rgba(255,255,255,0.07)"/></pattern></defs><rect width="100" height="100" fill="url(%23hearts)"/></svg>') repeat;
+            z-index: 1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .letter-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter-title {
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-family: 'Dancing Script', cursive;
+            color: #5a3a3a;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .letter-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            outline: none;
+            width: 100%;
+            min-height: 300px;
+            color: #5a3a3a;
+            background-color: rgba(255, 255, 255, 0.4);
+            border: none;
+            resize: none;
+            font-family: 'Caveat', cursive;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.4em;
+            outline: none;
+            border: none;
+            background: transparent;
+            color: #5a3a3a;
+            width: 100%;
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .nav-button {
+            padding: 10px 25px;
+            background-color: #ffcad4;
+            color: #5a3a3a;
+            border: none;
+            border-radius: 50px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Caveat', cursive;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-button:hover {
+            background-color: #f7bee0;
+            transform: scale(1.05);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active-page {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-indicator {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .page-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #ffcad4;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-dot.active {
+            background-color: #e75480;
+            transform: scale(1.3);
+        }
+
+        .decorative-element {
+            position: absolute;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-1 {
+            top: 10px;
+            right: 20px;
+            width: 60px;
+            transform: rotate(15deg);
+        }
+
+        .heart-2 {
+            bottom: 30px;
+            left: 20px;
+            width: 50px;
+            transform: rotate(-10deg);
+        }
+
+        .flower-1 {
+            top: 80px;
+            left: 10px;
+            width: 80px;
+            transform: rotate(-5deg);
+        }
+
+        .flower-2 {
+            bottom: 20px;
+            right: 30px;
+            width: 70px;
+            transform: rotate(8deg);
+        }
+
+        .cute-sticker {
+            position: absolute;
+            width: 60px;
+            pointer-events: none;
+            z-index: 1;
+            transition: transform 0.2s;
+        }
+
+        .cute-sticker:nth-child(1) {
+            top: 15px;
+            right: 20px;
+            transform: rotate(10deg);
+        }
+
+        .cute-sticker:nth-child(2) {
+            bottom: 25px;
+            left: 30px;
+            transform: rotate(-8deg);
+        }
+
+        /* For mobile responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .polaroid-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .polaroid {
+                width: 220px;
+            }
+            
+            .scrapbook-title {
+                font-size: 2em;
+            }
+            
+            .page {
+                padding: 20px;
+            }
+            
+            .letter-page {
+                padding: 25px;
+            }
+        }
+
+        .washi-tape {
+            position: absolute;
+            width: 100px;
+            height: 25px;
+            background: linear-gradient(90deg, #ffcad4, #f7bee0);
+            opacity: 0.7;
+            transform: rotate(var(--tape-rotation));
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .washi-tape-1 {
+            top: -5px;
+            left: 30px;
+            --tape-rotation: -30deg;
+            background: linear-gradient(90deg, #ffcad4, #f7bee0);
+        }
+
+        .washi-tape-2 {
+            top: -8px;
+            right: 40px;
+            --tape-rotation: 35deg;
+            background: linear-gradient(90deg, #b8c0ff, #c8b6ff);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://public.youware.com/users-website-assets/prod/15e1d005-8e32-461f-b5d0-f53641ba400f/heart-5146399_150.png" class="decorative-element heart-1" alt="Decorative heart">
+        <img src="https://public.youware.com/users-website-assets/prod/15e1d005-8e32-461f-b5d0-f53641ba400f/gf6c0ea2e007a09735914f77f0a6a04def79c432c59969ed96bc40531b3a962a95647eb260464aad6e3e5ed97bedf8f58d4cef57a7065b35e0e29aa2ae550b0de_640.png" class="decorative-element flower-1" alt="Decorative flower">
+        
+        <h1 class="scrapbook-title">Our Cute Anniversary</h1>
+        <p class="scrapbook-subtitle">THE FEEL  AT THE FIRST TIME</p>
+
+        <div class="page active-page" id="page1">
+            <div class="washi-tape washi-tape-1"></div>
+            <div class="washi-tape washi-tape-2"></div>
+            
+            <h2 class="page-title">My Princess Channarin</h2>
+            
+            <div class="polaroid-container">
+                <div class="polaroid">
+                    <input type="file" id="img-upload-1" style="display: none;" onchange="previewImage(this, 'img-1')">
+                    <img id="img-1" class="polaroid-img" alt="Add a photo" src="https://public.youware.com/image/2d8595ba-e917-4613-a77f-62a8fe032563/8969c3lg8y.jpg">
+                    <div class="polaroid-caption" contenteditable="true">kmeng cute</div>
+                    <button class="upload-btn" onclick="document.getElementById('img-upload-1').click()">❤ cute ❤</button>
+                </div>
+                
+                <div class="polaroid">
+                    <input type="file" id="img-upload-2" style="display: none;" onchange="previewImage(this, 'img-2')">
+                    <img id="img-2" class="polaroid-img" alt="Add a photo" src="https://public.youware.com/image/fec45038-05f4-457d-8e46-4fdfa1005387/5cwrig4qke.jpg">
+                    <div class="polaroid-caption" contenteditable="true">Kmeng Khoch</div>
+                    <button class="upload-btn" onclick="document.getElementById('img-upload-2').click()">❤Pretty ❤</button>
+                </div>
+            </div>
+            
+            <div class="date">SEPTEMBER 26 2025</div>
+            <textarea class="memory-text" placeholder="Write your memory here...">When I first saw you, I got stuck staring because I couldn’t believe how beautiful you are. You’re the only girl who makes my heart jump every time. Your smile is perfect — it can turn my whole day into a good one. I’m really grateful to have you by my side.</textarea>
+        </div>
+
+        <div class="page" id="page2">
+            <div class="washi-tape washi-tape-1"></div>
+            <div class="washi-tape washi-tape-2"></div>
+            
+            <h2 class="page-title">FIRST MONTHS</h2>
+            
+            <div class="polaroid-container">
+
+            </div>
+            
+            <div class="date">OCTOBER-26-2025</div>
+            <textarea class="memory-text" placeholder="Write your memory here...">Even though we’re far from each other, you’ve become the person who makes my days brighter and my nights softer. From the very first time I saw you, I couldn’t stop thinking about you. I was stuck on your smile, your kindness, and the way you make my heart feel light every time we talk.
+
+You’re the one girl who makes my heart jump, even from miles away. Your smile, even through the screen, can change my whole day. Your words comfort me, your presence gives me peace, and your love makes me feel lucky every single day.
+
+We may not have met in person yet, but my feelings for you are real. I love the way we care for each other, the way we support each other, and the way we never give up on this distance. I believe one day we’ll close this distance and stand together for real. Until that day comes, I’m here — loving you, missing you, and choosing you every day.
+
+Happy one month, baby. Thank you for being mine. ❤️</textarea>
+        </div>
+
+        <div class="page" id="page3">
+            <div class="washi-tape washi-tape-1"></div>
+            <div class="washi-tape washi-tape-2"></div>
+            
+            <h2 class="page-title">NEXT PAGE MOUY TT POVMEAS</h2>
+            
+            <div class="polaroid-container">
+
+                
+
+            </div>
+            
+        </div>
+
+        <div class="page" id="page4">
+            <div class="washi-tape washi-tape-1"></div>
+            <div class="washi-tape washi-tape-2"></div>
+            
+            <h2 class="page-title">Tokata cute like my princess</h2>
+            
+            <div class="polaroid-container">
+                <div class="polaroid">
+                    <input type="file" id="img-upload-7" style="display: none;" onchange="previewImage(this, 'img-7')">
+                    <img id="img-7" class="polaroid-img" alt="Add a photo" src="https://public.youware.com/image/a9850af1-69a8-468b-a091-ce75d59cb9b6/loout4uyp9.jpg">
+                    <div class="polaroid-caption" contenteditable="true">Cute Duj O</div>
+                    <button class="upload-btn" onclick="document.getElementById('img-upload-7').click()">❤ Rin❤</button>
+                </div>
+                
+                <div class="polaroid">
+                    <input type="file" id="img-upload-8" style="display: none;" onchange="previewImage(this, 'img-8')">
+                    <img id="img-8" class="polaroid-img" alt="Add a photo" src="https://public.youware.com/image/871545a2-7dca-4e8f-b131-a9bf6ff79bc4/jg83j23i1l.jpg">
+                    <div class="polaroid-caption" contenteditable="true">O men ng bbe</div>
+                    <button class="upload-btn" onclick="document.getElementById('img-upload-8').click()">❤  Rin❤</button>
+                </div>
+            </div>
+            
+            <div class="date">November-26-2025</div>
+        </div>
+
+        <div class="page" id="page5">
+            <h2 class="page-title">My Love Letter To You</h2>
+            
+            <div class="letter-page">
+                <img src="https://public.youware.com/users-website-assets/prod/15e1d005-8e32-461f-b5d0-f53641ba400f/g07bd3fc266e59b0a01e70e37b3a77da429d6b0489cdf4a4b92f40af0cf962bdda86dce4f061da2122472b86e4112b4d3179e3bc1e950e188fa284a32c0c61a0a_640.png" class="cute-sticker" alt="Cute sticker" style="width: 80px; top: 15px; right: 20px;">
+                
+                <div class="letter-content">
+                    <h3 class="letter-title">Kmeng khoch Rin Rin</h3>
+                    <textarea class="letter-text">Even though we are far from each other, you always make my heart feel close to you. I still can’t believe someone as sweet and beautiful as you chose me. Every message from you makes my whole day brighter. Thank you for being mine. Thank you for staying with me even when distance is hard. I promise I’ll keep you safe in my heart until the day we finally meet.
+
+You are my happiness, my comfort, and the girl I think about every day. ❤️ O dg te o Jea Preas neang Som pnher jom reang mouy nis tv jiva songkherm o ng bn yl jit hc kom khg b pek ey na ter bn ey sneha O Rin Rbos B
+
+Happy Anniversary, my love RIN RIN</textarea>
+                    <input type="text" class="signature" value="Forever yours, with all my love ❤">
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" id="prev-btn">Previous Page</button>
+            <button class="nav-button" id="next-btn">Countinue???</button>
+        </div>
+
+        <div class="page-indicator" id="page-indicator">
+            <!-- Page dots will be added here by JavaScript -->
+        </div>
+        
+        <img src="https://public.youware.com/users-website-assets/prod/15e1d005-8e32-461f-b5d0-f53641ba400f/heart-5146399_150.png" class="decorative-element heart-2" alt="Decorative heart">
+        <img src="https://public.youware.com/users-website-assets/prod/15e1d005-8e32-461f-b5d0-f53641ba400f/gf6c0ea2e007a09735914f77f0a6a04def79c432c59969ed96bc40531b3a962a95647eb260464aad6e3e5ed97bedf8f58d4cef57a7065b35e0e29aa2ae550b0de_640.png" class="decorative-element flower-2" alt="Decorative flower">
+    </div>
+
+    <script>
+        // Function to navigate between pages
+        let currentPage = 1;
+        const totalPages = 5;
+        
+        function updatePageIndicator() {
+            const indicator = document.getElementById('page-indicator');
+            indicator.innerHTML = '';
+            
+            for (let i = 1; i <= totalPages; i++) {
+                const dot = document.createElement('span');
+                dot.classList.add('page-dot');
+                if (i === currentPage) {
+                    dot.classList.add('active');
+                }
+                dot.dataset.page = i;
+                dot.addEventListener('click', () => {
+                    navigateToPage(i);
+                });
+                indicator.appendChild(dot);
+            }
+        }
+        
+        function navigateToPage(pageNum) {
+            // Hide current page
+            document.getElementById(`page${currentPage}`).classList.remove('active-page');
+            
+            // Show new page
+            currentPage = pageNum;
+            document.getElementById(`page${currentPage}`).classList.add('active-page');
+            
+            // Update buttons
+            document.getElementById('prev-btn').disabled = currentPage === 1;
+            document.getElementById('next-btn').disabled = currentPage === totalPages;
+            
+            // Update page indicator
+            updatePageIndicator();
+        }
+        
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            if (currentPage > 1) {
+                navigateToPage(currentPage - 1);
+            }
+        });
+        
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentPage < totalPages) {
+                navigateToPage(currentPage + 1);
+            }
+        });
+        
+        // Function to preview uploaded images
+        function previewImage(input, imgId) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    document.getElementById(imgId).src = e.target.result;
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        // Initialize the page
+        updatePageIndicator();
+    </script>
+</body>
+</html>
